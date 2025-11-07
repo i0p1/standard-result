@@ -1,0 +1,40 @@
+{
+  "name": "@i0p1/standard-result",
+  "version": "1.0.1",
+  "description": "A standardized result type for TypeScript",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "repository": {
+    "url": "https://github.com/i0p1/standard-result"
+  },
+  "exports": {
+    ".": {
+      "require": "./dist/cjs/index.js",
+      "import": "./dist/esm/index.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "tsc --project tsconfig.cjs.json",
+    "build:esm": "tsc --project tsconfig.esm.json",
+    "build:types": "tsc --project tsconfig.types.json",
+    "clean": "if exist dist rmdir /s /q dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "result",
+    "typescript",
+    "standard",
+    "error-handling"
+  ],
+  "author": "i0p1",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
